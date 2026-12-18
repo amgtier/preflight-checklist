@@ -495,6 +495,25 @@ export function FlightForm({
                 onChange={(event) => setRentalEnd(event.target.value)}
                 className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5"
               />
+              <div className="mt-2 flex gap-2">
+                {[
+                  { label: "+30 分鐘", minutes: 30 },
+                  { label: "+1 小時", minutes: 60 },
+                ].map((opt) => (
+                  <button
+                    key={opt.minutes}
+                    type="button"
+                    onClick={() => {
+                      const base = rentalEnd ? new Date(rentalEnd) : new Date(rentalStart);
+                      if (Number.isNaN(base.getTime())) return;
+                      setRentalEnd(toLocalInputValue(new Date(base.getTime() + opt.minutes * 60000)));
+                    }}
+                    className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium active:opacity-70"
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
           {!rentalValid && (
