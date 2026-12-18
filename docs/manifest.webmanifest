@@ -1,0 +1,15 @@
+{
+  "name": "飛行前檢查清單",
+  "short_name": "飛行前檢查",
+  "description": "Pre-flight checklist & flight-day planner for GA pilots",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1622",
+  "theme_color": "#0e1622",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
